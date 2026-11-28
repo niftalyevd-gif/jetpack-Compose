@@ -1,17 +1,22 @@
 plugins {
-    id("java-library")
-    id("org.jetbrains.kotlin.jvm")
+    id("com.android.library")
+    id("org.jetbrains.kotlin.android")
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
-}
+android {
+    namespace = "com.jarvis.assistant"
+    compileSdk = 34
 
-kotlin {
-    jvmToolchain(8)
-}
+    defaultConfig {
+        minSdk = 26
+    }
 
-dependencies {
-    // Здесь нет Android-зависимостей, только чистый Kotlin
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
 }
