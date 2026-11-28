@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "JarvisCompose"
 include(":app")
+include(":engine")
