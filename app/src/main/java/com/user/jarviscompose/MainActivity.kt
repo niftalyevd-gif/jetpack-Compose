@@ -1,4 +1,4 @@
-package com.user.jarviscompose
+package com.jarvis.assistant
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,7 +11,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                Text("Джарвис готов")
+                Text("Jarvis")
             }
         }
     }
