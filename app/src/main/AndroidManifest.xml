@@ -2,64 +2,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Интернет -->
-    <uses-permission
-        android:name="android.permission.INTERNET" />
-
-    <!-- Микрофон и фоновое прослушивание -->
-    <uses-permission
-        android:name="android.permission.RECORD_AUDIO" />
-
-    <uses-permission
-        android:name="android.permission.FOREGROUND_SERVICE" />
-
-    <uses-permission
-        android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-
-    <!-- Уведомления Android 13+ -->
-    <uses-permission
-        android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <!-- Контакты для звонков и WhatsApp -->
-    <uses-permission
-        android:name="android.permission.READ_CONTACTS" />
-
-    <!-- Камера для управления фонариком -->
-    <uses-permission
-        android:name="android.permission.CAMERA" />
-
-    <!-- Поверх других приложений -->
-    <uses-permission
-        android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-
-    <!-- Фонарик необязателен -->
-    <uses-feature
-        android:name="android.hardware.camera"
-        android:required="false" />
-
-    <uses-feature
-        android:name="android.hardware.camera.flash"
-        android:required="false" />
-
-    <!-- Видимость установленных приложений -->
-    <queries>
-        <package android:name="com.whatsapp" />
-        <package android:name="com.whatsapp.w4b" />
-        <package android:name="com.google.android.youtube" />
-        <package android:name="org.telegram.messenger" />
-        <package android:name="com.android.chrome" />
-
-        <intent>
-            <action
-                android:name="android.speech.RecognitionService" />
-        </intent>
-
-        <intent>
-            <action
-                android:name="android.intent.action.SEND" />
-            <data android:mimeType="text/plain" />
-        </intent>
-    </queries>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -72,19 +19,11 @@
             android:exported="true">
 
             <intent-filter>
-                <action
-                    android:name="android.intent.action.MAIN" />
-
-                <category
-                    android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
         </activity>
-
-        <service
-            android:name="com.user.jarvis.JarvisListeningService"
-            android:exported="false"
-            android:foregroundServiceType="microphone" />
 
     </application>
 
