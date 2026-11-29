@@ -8,6 +8,9 @@ enum class ActionType {
     SET_TIMER,
     TOGGLE_WIFI,
     TOGGLE_BLUETOOTH,
+    TOGGLE_FLASHLIGHT,
+    MOBILE_NETWORK,
+    CLOSE_APP,
     TAKE_PHOTO,
     READ_SCREEN,
     UNKNOWN
