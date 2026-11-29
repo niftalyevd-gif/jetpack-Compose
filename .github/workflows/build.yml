@@ -19,23 +19,24 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: 'true'
-          log-accepted-android-sdk-licenses: 'false'
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
-      - name: Grant execute permission
-        run: chmod +x gradlew
+      - name: Check Gradle
+        run: gradle --version
 
-      - name: Build Debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+      - name: Build Jarvis Debug APK
+        run: gradle --no-daemon :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
